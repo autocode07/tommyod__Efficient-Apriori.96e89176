@@ -30,8 +30,7 @@ class TransactionManager:
         # Populate
         i = -1
         for i, transaction in enumerate(transactions):
-            for item in transaction:
-                self._indices_by_item[item].add(i)
+            pass
 
         # Total number of transactions
         self._transactions = i + 1
