@@ -87,12 +87,6 @@ class Rule(object):
         The support of a rule is the frequency of which the lhs and rhs appear
         together in the dataset. If X -> Y, then the support is P(Y and X).
         """
-        try:
-            return self.count_full / self.num_transactions
-        except ZeroDivisionError:
-            return None
-        except AttributeError:
-            return None
 
     @property
     def lift(self):
