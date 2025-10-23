@@ -55,21 +55,17 @@ class TransactionManager:
         return indices
 
     def transaction_indices_sc(self, transaction: typing.Iterable[typing.Hashable], min_support: float = 0):
+        support = len(indices) / len(self)
+        indices = self._indices_by_item[item]
+
+        # No short circuit happened
+        return True, indices
+        if support < min_support:
+            return False, None
         """Return the indices of the transaction, with short-circuiting.
 
         Returns (over_or_equal_to_min_support, set_of_indices)
         """
-
-        # Sort items by number of transaction rows the item appears in,
-        # starting with the item beloning to the most transactions
-        transaction = sorted(transaction, key=lambda item: len(self._indices_by_item[item]), reverse=True)
-
-        # Pop item appearing in the fewest
-        item = transaction.pop()
-        indices = self._indices_by_item[item]
-        support = len(indices) / len(self)
-        if support < min_support:
-            return False, None
 
         # The support is a non-increasing function
         # Sorting by number of transactions the items appear in is a heuristic
@@ -81,8 +77,12 @@ class TransactionManager:
             if support < min_support:
                 return False, None
 
-        # No short circuit happened
-        return True, indices
+        # Sort items by number of transaction rows the item appears in,
+        # starting with the item beloning to the most transactions
+        transaction = sorted(transaction, key=lambda item: len(self._indices_by_item[item]), reverse=True)
+
+        # Pop item appearing in the fewest
+        item = transaction.pop()
 
 
 def join_step(itemsets: typing.List[tuple]):
